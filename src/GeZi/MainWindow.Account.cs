@@ -432,6 +432,10 @@ namespace GeZi
         /// </summary>
         private void RefreshPanCards()
         {
+            // 构造函数里 UpdateAccountCard 在 _settings 加载之前调用，
+            // 首次启动（无旧配置）时 _settings 为 null，先跳过，
+            // 设置加载完成后会再刷新一次。
+            if (_settings == null) return;
             try
             {
                 // ⚠️ 2026-11-01（用户要求）：「自动续期」这类**技术机制**后缀全部删掉。
