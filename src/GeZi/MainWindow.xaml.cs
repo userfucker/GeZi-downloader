@@ -646,6 +646,11 @@ namespace GeZi
         {
             InitializeComponent();
 
+            // 设置必须最先加载：构造函数后面 UpdateAccountCard 等多处
+            // 直接读 _settings，原来加载点在构造函数中段，
+            // 首次启动（无旧配置）会空引用。
+            _settings = SettingsStore.Load();
+
             // 2026-12-04：现场诊断探针（UI 卡顿/慢操作/资源曲线）。
             // 必须在 InitializeComponent 之后启动：它要拿 UI 线程的 Dispatcher。
             DiagProbe.Sink = LogDetail;
@@ -830,7 +835,7 @@ namespace GeZi
                 Dispatcher);
             _capacityTimer.Start();
 
-            _settings = SettingsStore.Load();
+            // _settings 已在构造函数开头加载（见 InitializeComponent 之后）。
 
             // 2026-12-06：左下角小贴士（一行轮换 + 可关闭）。
             InitTips();
